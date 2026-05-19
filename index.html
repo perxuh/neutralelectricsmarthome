@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neutral Electric & Smart Home | Licensed Electrician Fort Myers FL</title>
+  <meta name="description" content="Licensed electrician and smart home installer serving Fort Myers and Southwest Florida. Electrical work, smart home automation, security cameras, audio systems, and WiFi. Call (305) 710-5501." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            base: '#0f1117',
+            surface: '#161b27',
+            card: '#1a2030',
+            accent: '#3b82f6',
+            accentDark: '#2563eb',
+            light: '#f8fafc',
+            muted: '#94a3b8',
+          },
+          fontFamily: {
+            heading: ['Space Grotesk', 'sans-serif'],
+            body: ['Inter', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0f1117;
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4, h5 { font-family: 'Space Grotesk', sans-serif; }
+
+    /* Fade-in */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+    .fade-in-delay-1 { transition-delay: 0.1s; }
+    .fade-in-delay-2 { transition-delay: 0.2s; }
+    .fade-in-delay-3 { transition-delay: 0.3s; }
+    .fade-in-delay-4 { transition-delay: 0.4s; }
+    .fade-in-delay-5 { transition-delay: 0.5s; }
+    .fade-in-delay-6 { transition-delay: 0.6s; }
+
+    /* Hero */
+    .hero-bg {
+      background-image: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1920&q=85&fit=crop&auto=format');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+    .hero-overlay {
+      background: linear-gradient(135deg, rgba(15,17,23,0.92) 0%, rgba(15,17,23,0.78) 60%, rgba(15,17,23,0.92) 100%);
+    }
+
+    /* Buttons */
+    .btn-primary {
+      background: #3b82f6;
+      color: #fff;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 600;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-primary:hover {
+      background: #2563eb;
+      box-shadow: 0 0 28px rgba(59,130,246,0.55), 0 4px 20px rgba(59,130,246,0.3);
+      transform: translateY(-2px);
+    }
+    .btn-outline {
+      border: 2px solid rgba(59,130,246,0.8);
+      background: rgba(15,17,23,0.65);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #f8fafc !important;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 600;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-outline:hover {
+      border-color: #3b82f6;
+      background: rgba(59,130,246,0.18);
+      box-shadow: 0 0 22px rgba(59,130,246,0.3);
+      transform: translateY(-2px);
+    }
+
+    /* Cards */
+    .service-card {
+      background: #1a2030;
+      border: 1px solid rgba(59,130,246,0.1);
+      border-radius: 14px;
+      transition: all 0.35s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(59,130,246,0.06) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+    .service-card:hover {
+      border-color: rgba(59,130,246,0.45);
+      box-shadow: 0 0 30px rgba(59,130,246,0.18), 0 8px 32px rgba(0,0,0,0.4);
+      transform: translateY(-6px);
+    }
+    .service-card:hover::before { opacity: 1; }
+
+    .feature-card {
+      background: #161b27;
+      border: 1px solid rgba(59,130,246,0.1);
+      border-radius: 14px;
+      transition: all 0.35s ease;
+    }
+    .feature-card:hover {
+      border-color: rgba(59,130,246,0.4);
+      box-shadow: 0 0 25px rgba(59,130,246,0.15);
+      transform: translateY(-4px);
+    }
+
+    /* Icon rings */
+    .icon-ring {
+      width: 52px; height: 52px;
+      border-radius: 12px;
+      background: rgba(59,130,246,0.12);
+      border: 1px solid rgba(59,130,246,0.25);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Trust bar */
+    .trust-bar { background: #161b27; border-bottom: 1px solid rgba(59,130,246,0.12); }
+
+    /* Section label */
+    .section-label {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #3b82f6;
+    }
+
+    /* Gallery */
+    .gallery-img {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(59,130,246,0.1);
+      transition: all 0.35s ease;
+      position: relative;
+    }
+    .gallery-img:hover {
+      border-color: rgba(59,130,246,0.4);
+      box-shadow: 0 0 28px rgba(59,130,246,0.2);
+      transform: scale(1.02);
+    }
+    .gallery-img img { width: 100%; height: 220px; object-fit: cover; display: block; }
+
+    /* Testimonials */
+    .testimonial-card {
+      background: #161b27;
+      border: 1px solid rgba(59,130,246,0.12);
+      border-radius: 16px;
+      transition: all 0.35s ease;
+    }
+    .testimonial-card:hover {
+      border-color: rgba(59,130,246,0.35);
+      box-shadow: 0 0 28px rgba(59,130,246,0.12);
+    }
+
+    /* Form */
+    .form-input {
+      background: #1a2030;
+      border: 1px solid rgba(59,130,246,0.2);
+      border-radius: 8px;
+      color: #f8fafc;
+      font-family: 'Inter', sans-serif;
+      transition: all 0.3s ease;
+      outline: none;
+    }
+    .form-input:focus {
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59,130,246,0.15);
+    }
+    .form-input::placeholder { color: #475569; }
+    select.form-input option { background: #1a2030; }
+
+    /* Stat badges */
+    .stat-badge {
+      background: rgba(15,17,23,0.65);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(59,130,246,0.4);
+      border-radius: 50px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 18px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    /* Glow line */
+    .glow-line {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(59,130,246,0.5), transparent);
+    }
+
+    /* Nav */
+    .nav-blur {
+      background: rgba(15,17,23,0.85);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(59,130,246,0.1);
+    }
+
+    /* Sticky mobile bar */
+    .sticky-mobile-bar {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: rgba(22,27,39,0.97);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid rgba(59,130,246,0.2);
+      z-index: 100;
+      padding: 12px 16px;
+      display: none;
+    }
+    @media (max-width: 768px) { .sticky-mobile-bar { display: flex; } }
+
+    /* Blue dot accent */
+    .blue-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: #3b82f6;
+      box-shadow: 0 0 8px rgba(59,130,246,0.8);
+      display: inline-block;
+    }
+
+    /* Gradient text */
+    .gradient-text {
+      background: linear-gradient(135deg, #f8fafc 0%, #93c5fd 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Responsive padding */
+    .section-pad { padding: 96px 0; }
+    @media (max-width: 768px) { .section-pad { padding: 64px 0; } }
+
+    /* Mobile nav hidden by default */
+    #mobile-menu { display: none; }
+    #mobile-menu.open { display: block; }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════ NAV ═══════════ -->
+<nav id="navbar" class="nav-blur fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+  <div class="max-w-7xl mx-auto px-6 flex items-center justify-between h-16">
+    <a href="#" class="flex items-center gap-2">
+      <div class="w-8 h-8 rounded-lg bg-accent flex items-center justify-center">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" fill="#fff" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>
+      </div>
+      <span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1rem;letter-spacing:-0.01em;">Neutral Electric <span style="color:#3b82f6">&amp;</span> Smart Home</span>
+    </a>
+    <!-- Desktop nav -->
+    <div class="hidden md:flex items-center gap-8">
+      <a href="#services" class="text-muted hover:text-light text-sm font-medium transition-colors" style="font-family:'Space Grotesk',sans-serif;">Services</a>
+      <a href="#about" class="text-muted hover:text-light text-sm font-medium transition-colors" style="font-family:'Space Grotesk',sans-serif;">About</a>
+      <a href="#gallery" class="text-muted hover:text-light text-sm font-medium transition-colors" style="font-family:'Space Grotesk',sans-serif;">Gallery</a>
+      <a href="#testimonials" class="text-muted hover:text-light text-sm font-medium transition-colors" style="font-family:'Space Grotesk',sans-serif;">Reviews</a>
+      <a href="tel:3057105501" class="text-sm text-muted hover:text-light transition-colors" style="font-family:'Space Grotesk',sans-serif;">(305) 710-5501</a>
+      <a href="#estimate" class="btn-primary px-5 py-2.5 text-sm">Get Free Estimate</a>
+    </div>
+    <!-- Mobile hamburger -->
+    <button id="hamburger" class="md:hidden flex flex-col gap-1.5 p-2" aria-label="Menu">
+      <span class="w-5 h-0.5 bg-light block rounded transition-all"></span>
+      <span class="w-5 h-0.5 bg-light block rounded transition-all"></span>
+      <span class="w-5 h-0.5 bg-light block rounded transition-all"></span>
+    </button>
+  </div>
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="md:hidden border-t border-white/5 px-6 py-4 flex flex-col gap-4" style="background:rgba(15,17,23,0.98)">
+    <a href="#services" class="text-muted hover:text-light text-sm font-medium" style="font-family:'Space Grotesk',sans-serif;">Services</a>
+    <a href="#about" class="text-muted hover:text-light text-sm font-medium" style="font-family:'Space Grotesk',sans-serif;">About</a>
+    <a href="#gallery" class="text-muted hover:text-light text-sm font-medium" style="font-family:'Space Grotesk',sans-serif;">Gallery</a>
+    <a href="#testimonials" class="text-muted hover:text-light text-sm font-medium" style="font-family:'Space Grotesk',sans-serif;">Reviews</a>
+    <a href="tel:3057105501" class="text-sm text-muted" style="font-family:'Space Grotesk',sans-serif;">(305) 710-5501</a>
+    <a href="#estimate" class="btn-primary px-5 py-3 text-sm justify-center">Get Free Estimate</a>
+  </div>
+</nav>
+
+<!-- ═══════════ HERO ═══════════ -->
+<section class="hero-bg min-h-screen flex items-center relative" id="hero">
+  <div class="hero-overlay absolute inset-0"></div>
+  <!-- Blue glow accent top right -->
+  <div style="position:absolute;top:0;right:0;width:600px;height:600px;background:radial-gradient(circle,rgba(59,130,246,0.12) 0%,transparent 70%);pointer-events:none;"></div>
+  <div class="relative z-10 max-w-7xl mx-auto px-6 py-32 pt-40 w-full">
+    <div class="max-w-3xl mx-auto text-center">
+      <div class="fade-in mb-6 flex items-center justify-center gap-3">
+        <span class="blue-dot"></span>
+        <span class="section-label">Fort Myers & Southwest Florida</span>
+      </div>
+      <h1 class="fade-in fade-in-delay-1 text-5xl md:text-7xl font-extrabold leading-tight mb-6" style="letter-spacing:-0.02em;">
+        Modern Electrical<br />&amp; <span class="gradient-text">Smart Home</span><br />Solutions
+      </h1>
+      <p class="fade-in fade-in-delay-2 text-lg md:text-xl text-muted leading-relaxed mb-10 max-w-xl mx-auto">
+        Licensed electrical work, smart home automation, security cameras, audio systems, and whole-home WiFi — serving Fort Myers and all of Southwest Florida.
+      </p>
+      <div class="fade-in fade-in-delay-3 flex flex-wrap gap-4 mb-14 justify-center">
+        <a href="#estimate" class="btn-primary px-7 py-4 text-base">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 12l2 2 4-4"/><rect x="3" y="3" width="18" height="18" rx="3"/></svg>
+          Get Free Estimate
+        </a>
+        <a href="tel:3057105501" class="btn-outline px-7 py-4 text-base" style="color:#f8fafc;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f8fafc" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 014.37 11.5 19.79 19.79 0 011.3 2.87 2 2 0 013.28 1h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L7.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg>
+          Call (305) 710-5501
+        </a>
+      </div>
+      <!-- Stat badges -->
+      <div class="fade-in fade-in-delay-4 flex flex-wrap gap-3 justify-center">
+        <div class="stat-badge">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          5.0★ Google Rated
+        </div>
+        <div class="stat-badge">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2.2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          Licensed Electrician
+        </div>
+        <div class="stat-badge">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2.2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
+          Smart Home Experts
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Scroll arrow -->
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 fade-in">
+    <a href="#trust" class="flex flex-col items-center gap-1 text-muted/50 hover:text-muted transition-colors">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="animate-bounce"><path d="M7 13l5 5 5-5M7 7l5 5 5-5"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- ═══════════ TRUST BAR ═══════════ -->
+<section id="trust" class="trust-bar py-5">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-0 md:divide-x md:divide-white/5">
+
+      <div class="fade-in flex items-center gap-3 justify-center py-2">
+        <div class="icon-ring">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2.2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        </div>
+        <div>
+          <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:0.9rem;">Licensed Electrician</div>
+          <div class="text-xs text-muted">Florida State Licensed</div>
+        </div>
+      </div>
+
+      <div class="fade-in fade-in-delay-1 flex items-center gap-3 justify-center py-2">
+        <div class="icon-ring">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <div>
+          <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:0.9rem;">5-Star Rated</div>
+          <div class="text-xs text-muted">3 Google Reviews</div>
+        </div>
+      </div>
+
+      <div class="fade-in fade-in-delay-2 flex items-center gap-3 justify-center py-2">
+        <div class="icon-ring">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2.2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        </div>
+        <div>
+          <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:0.9rem;">Smart Home Certified</div>
+          <div class="text-xs text-muted">Full Integration Experts</div>
+        </div>
+      </div>
+
+      <div class="fade-in fade-in-delay-3 flex items-center gap-3 justify-center py-2">
+        <div class="icon-ring">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div>
+          <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:0.9rem;">Fort Myers &amp; SWFL</div>
+          <div class="text-xs text-muted">Local Experts</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="glow-line"></div>
+
+<!-- ═══════════ SERVICES ═══════════ -->
+<section id="services" class="section-pad">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-14 fade-in">
+      <div class="section-label mb-3">What We Do</div>
+      <h2 class="text-4xl md:text-5xl font-bold mb-4" style="letter-spacing:-0.02em;">Our Services</h2>
+      <p class="text-muted text-lg max-w-xl mx-auto">From panel upgrades to full smart home integration — one team, one call.</p>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+
+      <!-- Electrical Work -->
+      <div class="service-card p-6 fade-in">
+        <div class="icon-ring mb-4">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2.2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        </div>
+        <h3 class="font-bold text-lg mb-2" style="font-family:'Space Grotesk',sans-serif;">Electrical Work</h3>
+        <p class="text-muted text-sm leading-relaxed">Panel upgrades, wiring, outlets, lighting, and full residential electrical installations.</p>
+      </div>
+
+      <!-- Smart Home -->
+      <div class="service-card p-6 fade-in fade-in-delay-1">
+        <div class="icon-ring mb-4">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2.2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
+        </div>
+        <h3 class="font-bold text-lg mb-2" style="font-family:'Space Grotesk',sans-serif;">Smart Home Automation</h3>
+        <p class="text-muted text-sm leading-relaxed">Control your entire home from your phone — lighting, climate, security, and more.</p>
+      </div>
+
+      <!-- Security Cameras -->
+      <div class="service-card p-6 fade-in fade-in-delay-2">
+        <div class="icon-ring mb-4">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2.2"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
+        </div>
+        <h3 class="font-bold text-lg mb-2" style="font-family:'Space Grotesk',sans-serif;">Security Cameras</h3>
+        <p class="text-muted text-sm leading-relaxed">HD indoor and outdoor camera systems with remote monitoring and cloud storage.</p>
+      </div>
+
+      <!-- Alarm Systems -->
+      <div class="service-card p-6 fade-in fade-in-delay-3">
+        <div class="icon-ring mb-4">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2.2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+        </div>
+        <h3 class="font-bold text-lg mb-2" style="font-family:'Space Grotesk',sans-serif;">Alarm Systems</h3>
+        <p class="text-muted text-sm leading-relaxed">Smart alarm installation and monitoring integration for full home security coverage.</p>
+      </div>
+
+      <!-- Audio & Sound -->
+      <div class="service-card p-6 fade-in">
+        <div class="icon-ring mb-4">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2.2"><polygon points="11,5 6,9 2,9 2,15 6,15 11,19"/><path d="M15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/></svg>
+        </div>
+        <h3 class="font-bold text-lg mb-2" style="font-family:'Space Grotesk',sans-serif;">Audio &amp; Sound</h3>
+        <p class="text-muted text-sm leading-relaxed">Whole-home audio systems, surround sound wiring, and outdoor speaker installations.</p>
+      </div>
+
+      <!-- WiFi & Networking -->
+      <div class="service-card p-6 fade-in fade-in-delay-1">
+        <div class="icon-ring mb-4">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2.2"><path d="M5 12.55a11 11 0 0114.08 0"/><path d="M1.42 9a16 16 0 0121.16 0"/><path d="M8.53 16.11a6 6 0 016.95 0"/><circle cx="12" cy="20" r="1" fill="#3b82f6"/></svg>
+        </div>
+        <h3 class="font-bold text-lg mb-2" style="font-family:'Space Grotesk',sans-serif;">WiFi &amp; Networking</h3>
+        <p class="text-muted text-sm leading-relaxed">Whole-home mesh WiFi, network cabling, and smart device connectivity setup.</p>
+      </div>
+
+      <!-- Smart Thermostats -->
+      <div class="service-card p-6 fade-in fade-in-delay-2">
+        <div class="icon-ring mb-4">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2.2"><path d="M14 14.76V3.5a2.5 2.5 0 00-5 0v11.26a4.5 4.5 0 105 0z"/></svg>
+        </div>
+        <h3 class="font-bold text-lg mb-2" style="font-family:'Space Grotesk',sans-serif;">Smart Thermostats</h3>
+        <p class="text-muted text-sm leading-relaxed">Nest, Ecobee, and smart thermostat installation with voice and app control.</p>
+      </div>
+
+      <!-- Smart Locks & Doorbells -->
+      <div class="service-card p-6 fade-in fade-in-delay-3">
+        <div class="icon-ring mb-4">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+        </div>
+        <h3 class="font-bold text-lg mb-2" style="font-family:'Space Grotesk',sans-serif;">Smart Locks &amp; Doorbells</h3>
+        <p class="text-muted text-sm leading-relaxed">Keypad locks, video doorbells, and access control systems for modern homes.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="glow-line"></div>
+
+<!-- ═══════════ ABOUT ═══════════ -->
+<section id="about" class="section-pad" style="background:#161b27;">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
+      <!-- Text left -->
+      <div class="fade-in">
+        <div class="section-label mb-4">About Us</div>
+        <h2 class="text-4xl md:text-5xl font-bold mb-6 leading-tight" style="letter-spacing:-0.02em;">Your home. Smarter, safer, and fully connected.</h2>
+        <p class="text-muted text-lg leading-relaxed mb-6">
+          Neutral Electric &amp; Smart Home is a full-service electrical and smart home integration company based in Fort Myers, Florida. We combine licensed electrical expertise with cutting-edge smart home technology to deliver homes that are safer, more efficient, and easier to live in.
+        </p>
+        <p class="text-muted leading-relaxed mb-8">
+          As a local Fort Myers business, we bring the reliability of a licensed electrician together with the innovation of a certified smart home professional. Whether it's a simple outlet installation or a complete smart home buildout — we do it right, the first time.
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+          <div class="flex items-start gap-3">
+            <div class="blue-dot mt-2 flex-shrink-0"></div>
+            <div>
+              <div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:0.95rem;" class="mb-1">Florida Licensed Electrician</div>
+              <div class="text-muted text-sm">Fully licensed and insured for all residential electrical work.</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <div class="blue-dot mt-2 flex-shrink-0"></div>
+            <div>
+              <div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:0.95rem;" class="mb-1">Local Fort Myers Team</div>
+              <div class="text-muted text-sm">We live and work here — fast response times across SWFL.</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <div class="blue-dot mt-2 flex-shrink-0"></div>
+            <div>
+              <div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:0.95rem;" class="mb-1">Smart Home Integration</div>
+              <div class="text-muted text-sm">One company handles your electrical and your smart systems.</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <div class="blue-dot mt-2 flex-shrink-0"></div>
+            <div>
+              <div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:0.95rem;" class="mb-1">Bilingual Service</div>
+              <div class="text-muted text-sm">We serve in both English &amp; Spanish — Hablamos Español.</div>
+            </div>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-4">
+          <a href="#estimate" class="btn-primary px-6 py-3 text-sm">Get Free Estimate</a>
+          <a href="tel:3057105501" class="btn-outline px-6 py-3 text-sm">Call Us Now</a>
+        </div>
+      </div>
+      <!-- Image right -->
+      <div class="fade-in fade-in-delay-2 relative">
+        <div style="border-radius:18px;overflow:hidden;border:1px solid rgba(59,130,246,0.2);box-shadow:0 0 60px rgba(59,130,246,0.1);">
+          <img src="https://images.unsplash.com/photo-1593784991095-a205069470b6?w=800&q=85&fit=crop&auto=format" alt="Smart home installation technician" style="width:100%;height:480px;object-fit:cover;display:block;" />
+        </div>
+        <!-- Floating badge -->
+        <div style="position:absolute;bottom:-20px;left:30px;background:#1a2030;border:1px solid rgba(59,130,246,0.3);border-radius:14px;padding:14px 20px;box-shadow:0 0 30px rgba(59,130,246,0.15);">
+          <div class="flex items-center gap-3">
+            <div style="background:rgba(245,158,11,0.15);border-radius:10px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            </div>
+            <div>
+              <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1rem;">5.0 Stars</div>
+              <div class="text-muted text-xs">Google Verified Reviews</div>
+            </div>
+          </div>
+        </div>
+        <!-- Glow background orb -->
+        <div style="position:absolute;top:-30px;right:-30px;width:200px;height:200px;background:radial-gradient(circle,rgba(59,130,246,0.12) 0%,transparent 70%);pointer-events:none;border-radius:50%;"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="glow-line"></div>
+
+<!-- ═══════════ WHY CHOOSE US ═══════════ -->
+<section id="why" class="section-pad">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-14 fade-in">
+      <div class="section-label mb-3">Why Neutral Electric</div>
+      <h2 class="text-4xl md:text-5xl font-bold mb-4" style="letter-spacing:-0.02em;">Built Different</h2>
+      <p class="text-muted text-lg max-w-xl mx-auto">We're not just electricians. We're smart home professionals who happen to be licensed electricians.</p>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+
+      <div class="feature-card p-7 fade-in">
+        <div class="icon-ring mb-5">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2.2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        </div>
+        <h3 class="font-bold text-xl mb-3" style="font-family:'Space Grotesk',sans-serif;">Licensed Electrician</h3>
+        <p class="text-muted text-sm leading-relaxed">Florida state licensed and insured. Every job is done to code with permits pulled when required.</p>
+      </div>
+
+      <div class="feature-card p-7 fade-in fade-in-delay-1">
+        <div style="width:52px;height:52px;border-radius:12px;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.25);display:flex;align-items:center;justify-content:center;margin-bottom:20px;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <h3 class="font-bold text-xl mb-3" style="font-family:'Space Grotesk',sans-serif;">5-Star Rated</h3>
+        <p class="text-muted text-sm leading-relaxed">Perfect 5.0 rating on Google. Our customers consistently rave about clean work, professionalism, and results.</p>
+      </div>
+
+      <div class="feature-card p-7 fade-in fade-in-delay-2">
+        <div class="icon-ring mb-5">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2.2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        </div>
+        <h3 class="font-bold text-xl mb-3" style="font-family:'Space Grotesk',sans-serif;">Smart Home Experts</h3>
+        <p class="text-muted text-sm leading-relaxed">We don't just install — we configure, integrate, and teach you to use your smart home ecosystem.</p>
+      </div>
+
+      <div class="feature-card p-7 fade-in fade-in-delay-1">
+        <div class="icon-ring mb-5">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3 class="font-bold text-xl mb-3" style="font-family:'Space Grotesk',sans-serif;">Security &amp; Audio</h3>
+        <p class="text-muted text-sm leading-relaxed">Camera systems, alarms, and whole-home audio wired and configured by a single expert team.</p>
+      </div>
+
+      <div class="feature-card p-7 fade-in fade-in-delay-2">
+        <div class="icon-ring mb-5">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2.2"><polyline points="22,12 18,12 15,21 9,3 6,12 2,12"/></svg>
+        </div>
+        <h3 class="font-bold text-xl mb-3" style="font-family:'Space Grotesk',sans-serif;">Full Integration</h3>
+        <p class="text-muted text-sm leading-relaxed">Electrical, networking, automation, security — all connected and working together from one install.</p>
+      </div>
+
+      <div class="feature-card p-7 fade-in fade-in-delay-3">
+        <div class="icon-ring mb-5">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2.2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        </div>
+        <h3 class="font-bold text-xl mb-3" style="font-family:'Space Grotesk',sans-serif;">English &amp; Spanish</h3>
+        <p class="text-muted text-sm leading-relaxed">We serve our community in both languages — clear communication from estimate to final walkthrough.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="glow-line"></div>
+
+<!-- ═══════════ GALLERY ═══════════ -->
+<section id="gallery" class="section-pad" style="background:#161b27;">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-14 fade-in">
+      <div class="section-label mb-3">Our Work</div>
+      <h2 class="text-4xl md:text-5xl font-bold mb-4" style="letter-spacing:-0.02em;">Installation Gallery</h2>
+      <p class="text-muted text-lg max-w-xl mx-auto">Clean installs, professional results — every single time.</p>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+
+      <div class="gallery-img fade-in">
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80&fit=crop&auto=format" alt="Smart home control panel" loading="lazy" />
+        <div style="padding:12px 14px;background:#1a2030;">
+          <span style="font-family:'Space Grotesk',sans-serif;font-size:0.8rem;font-weight:600;color:#94a3b8;">Smart Home Panels</span>
+        </div>
+      </div>
+
+      <div class="gallery-img fade-in fade-in-delay-1">
+        <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=800&q=80&fit=crop&auto=format" alt="Electrical panel work" loading="lazy" />
+        <div style="padding:12px 14px;background:#1a2030;">
+          <span style="font-family:'Space Grotesk',sans-serif;font-size:0.8rem;font-weight:600;color:#94a3b8;">Electrical Work</span>
+        </div>
+      </div>
+
+      <div class="gallery-img fade-in fade-in-delay-2">
+        <img src="https://images.unsplash.com/photo-1558002038-1055e2dae2d7?w=800&q=80&fit=crop&auto=format" alt="Security camera installation" loading="lazy" />
+        <div style="padding:12px 14px;background:#1a2030;">
+          <span style="font-family:'Space Grotesk',sans-serif;font-size:0.8rem;font-weight:600;color:#94a3b8;">Security Cameras</span>
+        </div>
+      </div>
+
+      <div class="gallery-img fade-in fade-in-delay-1">
+        <img src="https://images.unsplash.com/photo-1545454675-3531b543be5d?w=800&q=80&fit=crop&auto=format" alt="Home audio system" loading="lazy" />
+        <div style="padding:12px 14px;background:#1a2030;">
+          <span style="font-family:'Space Grotesk',sans-serif;font-size:0.8rem;font-weight:600;color:#94a3b8;">Audio Systems</span>
+        </div>
+      </div>
+
+      <div class="gallery-img fade-in fade-in-delay-2">
+        <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=800&q=80&fit=crop&auto=format" alt="Modern smart home interior" loading="lazy" />
+        <div style="padding:12px 14px;background:#1a2030;">
+          <span style="font-family:'Space Grotesk',sans-serif;font-size:0.8rem;font-weight:600;color:#94a3b8;">Smart Interiors</span>
+        </div>
+      </div>
+
+      <div class="gallery-img fade-in fade-in-delay-3">
+        <img src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=800&q=80&fit=crop&auto=format" alt="WiFi and networking setup" loading="lazy" />
+        <div style="padding:12px 14px;background:#1a2030;">
+          <span style="font-family:'Space Grotesk',sans-serif;font-size:0.8rem;font-weight:600;color:#94a3b8;">WiFi &amp; Networking</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="glow-line"></div>
+
+<!-- ═══════════ TESTIMONIALS ═══════════ -->
+<section id="testimonials" class="section-pad" style="background:#0f1117;position:relative;overflow:hidden;">
+  <!-- Background glow -->
+  <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:800px;height:400px;background:radial-gradient(ellipse,rgba(59,130,246,0.06) 0%,transparent 70%);pointer-events:none;"></div>
+  <div class="max-w-7xl mx-auto px-6 relative z-10">
+    <div class="text-center mb-14 fade-in">
+      <div class="section-label mb-3">Client Reviews</div>
+      <h2 class="text-4xl md:text-5xl font-bold mb-4" style="letter-spacing:-0.02em;">What Our Clients Say</h2>
+      <div class="flex justify-center gap-1 mt-2">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      </div>
+      <p class="text-muted text-sm mt-2">5.0 stars — 3 Google Reviews</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+      <div class="testimonial-card p-8 fade-in">
+        <div class="flex gap-1 mb-5">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <p class="text-light text-lg leading-relaxed mb-6 font-medium" style="font-family:'Space Grotesk',sans-serif;">"Professional, clean work and everything works perfectly."</p>
+        <div class="flex items-center gap-3">
+          <div style="width:40px;height:40px;border-radius:50%;background:rgba(59,130,246,0.2);display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:0.9rem;color:#3b82f6;">M</div>
+          <div>
+            <div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:0.9rem;">Maria G.</div>
+            <div class="text-muted text-xs">Fort Myers, FL · Google Review</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card p-8 fade-in fade-in-delay-1" style="border-color:rgba(59,130,246,0.25);">
+        <div class="flex gap-1 mb-5">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <p class="text-light text-lg leading-relaxed mb-6 font-medium" style="font-family:'Space Grotesk',sans-serif;">"Installed our cameras and smart locks the same week. Highly recommend."</p>
+        <div class="flex items-center gap-3">
+          <div style="width:40px;height:40px;border-radius:50%;background:rgba(59,130,246,0.2);display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:0.9rem;color:#3b82f6;">J</div>
+          <div>
+            <div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:0.9rem;">James R.</div>
+            <div class="text-muted text-xs">Cape Coral, FL · Google Review</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card p-8 fade-in fade-in-delay-2">
+        <div class="flex gap-1 mb-5">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <p class="text-light text-lg leading-relaxed mb-6 font-medium" style="font-family:'Space Grotesk',sans-serif;">"Best electrician in Fort Myers. Knows smart home systems inside and out."</p>
+        <div class="flex items-center gap-3">
+          <div style="width:40px;height:40px;border-radius:50%;background:rgba(59,130,246,0.2);display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:0.9rem;color:#3b82f6;">D</div>
+          <div>
+            <div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:0.9rem;">David L.</div>
+            <div class="text-muted text-xs">Estero, FL · Google Review</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="glow-line"></div>
+
+<!-- ═══════════ ESTIMATE FORM ═══════════ -->
+<section id="estimate" class="section-pad" style="background:#161b27;">
+  <div class="max-w-3xl mx-auto px-6">
+    <div class="text-center mb-12 fade-in">
+      <div class="section-label mb-3">Free Estimates</div>
+      <h2 class="text-4xl md:text-5xl font-bold mb-4" style="letter-spacing:-0.02em;">Get Your Free Estimate Today</h2>
+      <p class="text-muted text-lg">Free estimates. Licensed electrician serving Fort Myers and all of SWFL.</p>
+    </div>
+    <div class="fade-in" style="background:#1a2030;border:1px solid rgba(59,130,246,0.15);border-radius:20px;padding:40px;box-shadow:0 0 60px rgba(59,130,246,0.06);">
+      <form id="estimate-form" onsubmit="handleSubmit(event)">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-5">
+          <div>
+            <label class="block text-sm font-medium mb-2 text-muted" style="font-family:'Space Grotesk',sans-serif;">Full Name *</label>
+            <input type="text" name="name" required placeholder="John Smith" class="form-input w-full px-4 py-3 text-sm" />
+          </div>
+          <div>
+            <label class="block text-sm font-medium mb-2 text-muted" style="font-family:'Space Grotesk',sans-serif;">Phone Number *</label>
+            <input type="tel" name="phone" required placeholder="(305) 000-0000" class="form-input w-full px-4 py-3 text-sm" />
+          </div>
+        </div>
+        <div class="mb-5">
+          <label class="block text-sm font-medium mb-2 text-muted" style="font-family:'Space Grotesk',sans-serif;">Email Address *</label>
+          <input type="email" name="email" required placeholder="john@example.com" class="form-input w-full px-4 py-3 text-sm" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-5">
+          <div>
+            <label class="block text-sm font-medium mb-2 text-muted" style="font-family:'Space Grotesk',sans-serif;">Service Needed *</label>
+            <select name="service" required class="form-input w-full px-4 py-3 text-sm">
+              <option value="" disabled selected>Select a service...</option>
+              <option>Electrical Work</option>
+              <option>Smart Home Automation</option>
+              <option>Security Cameras</option>
+              <option>Alarm Systems</option>
+              <option>Audio &amp; Sound</option>
+              <option>WiFi &amp; Networking</option>
+              <option>Smart Thermostats</option>
+              <option>Smart Locks &amp; Doorbells</option>
+              <option>Multiple / Package</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-medium mb-2 text-muted" style="font-family:'Space Grotesk',sans-serif;">Property Type</label>
+            <select name="property" class="form-input w-full px-4 py-3 text-sm">
+              <option value="" disabled selected>Select property type...</option>
+              <option>Single-Family Home</option>
+              <option>Condo / Apartment</option>
+              <option>Townhouse</option>
+              <option>Commercial</option>
+              <option>New Construction</option>
+            </select>
+          </div>
+        </div>
+        <div class="mb-7">
+          <label class="block text-sm font-medium mb-2 text-muted" style="font-family:'Space Grotesk',sans-serif;">Project Details</label>
+          <textarea name="details" rows="4" placeholder="Tell us about your project — what you need, approximate square footage, any specific goals or questions..." class="form-input w-full px-4 py-3 text-sm resize-none"></textarea>
+        </div>
+        <button type="submit" class="btn-primary w-full py-4 text-base justify-center">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 12l2 2 4-4"/><rect x="3" y="3" width="18" height="18" rx="3"/></svg>
+          Send My Free Estimate Request
+        </button>
+        <p id="form-success" style="display:none;text-align:center;color:#34d399;font-family:'Space Grotesk',sans-serif;font-weight:600;margin-top:16px;">Thank you! We'll be in touch shortly.</p>
+        <p class="text-center text-muted text-xs mt-4">No obligation. We'll respond within 1 business day. Mon–Fri 7AM–5PM.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<div class="glow-line"></div>
+
+<!-- ═══════════ FINAL CTA ═══════════ -->
+<section class="section-pad" style="background:#0f1117;position:relative;overflow:hidden;">
+  <div style="position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(59,130,246,0.08) 0%,transparent 70%);pointer-events:none;"></div>
+  <div class="max-w-4xl mx-auto px-6 text-center relative z-10">
+    <div class="fade-in">
+      <div class="section-label mb-5">Get Started Today</div>
+      <h2 class="text-4xl md:text-6xl font-bold mb-6 leading-tight" style="letter-spacing:-0.02em;">Ready to upgrade<br />your home?</h2>
+      <p class="text-muted text-xl mb-10 max-w-xl mx-auto">Free estimates. Fast response. Licensed, local, and ready to make your home smarter.</p>
+      <div class="flex flex-wrap gap-4 justify-center">
+        <a href="#estimate" class="btn-primary px-8 py-4 text-base">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 12l2 2 4-4"/><rect x="3" y="3" width="18" height="18" rx="3"/></svg>
+          Get Free Estimate
+        </a>
+        <a href="tel:3057105501" class="btn-outline px-8 py-4 text-base">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 014.37 11.5 19.79 19.79 0 011.3 2.87 2 2 0 013.28 1h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L7.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg>
+          Call (305) 710-5501
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer style="background:#161b27;border-top:1px solid rgba(59,130,246,0.1);padding:60px 0 30px;">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+
+      <!-- Brand col -->
+      <div class="lg:col-span-2">
+        <div class="flex items-center gap-2 mb-4">
+          <div class="w-8 h-8 rounded-lg bg-accent flex items-center justify-center">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" fill="#fff" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          </div>
+          <span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1rem;">Neutral Electric <span style="color:#3b82f6">&amp;</span> Smart Home</span>
+        </div>
+        <p class="text-muted text-sm leading-relaxed mb-5 max-w-xs">Licensed electrician and smart home installer serving Fort Myers and Southwest Florida. English &amp; Spanish.</p>
+        <div class="flex items-center gap-2 mb-2">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 014.37 11.5 19.79 19.79 0 011.3 2.87 2 2 0 013.28 1h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L7.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg>
+          <a href="tel:3057105501" class="text-light text-sm hover:text-accent transition-colors" style="font-family:'Space Grotesk',sans-serif;font-weight:600;">(305) 710-5501</a>
+        </div>
+        <div class="flex items-center gap-2 mb-2">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
+          <span class="text-muted text-sm">Mon–Fri 7AM–5PM</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span class="text-muted text-sm">Fort Myers &amp; Southwest Florida</span>
+        </div>
+        <!-- Bilingual note -->
+        <div class="mt-5 inline-flex items-center gap-2 px-4 py-2 rounded-full" style="background:rgba(59,130,246,0.08);border:1px solid rgba(59,130,246,0.2);">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+          <span style="font-family:'Space Grotesk',sans-serif;font-size:0.8rem;font-weight:600;color:#93c5fd;">Hablamos Español</span>
+        </div>
+      </div>
+
+      <!-- Services col -->
+      <div>
+        <h4 style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:0.9rem;margin-bottom:16px;color:#f8fafc;">Services</h4>
+        <ul class="space-y-2 text-muted text-sm">
+          <li><a href="#services" class="hover:text-accent transition-colors">Electrical Work</a></li>
+          <li><a href="#services" class="hover:text-accent transition-colors">Smart Home Automation</a></li>
+          <li><a href="#services" class="hover:text-accent transition-colors">Security Cameras</a></li>
+          <li><a href="#services" class="hover:text-accent transition-colors">Alarm Systems</a></li>
+          <li><a href="#services" class="hover:text-accent transition-colors">Audio &amp; Sound</a></li>
+          <li><a href="#services" class="hover:text-accent transition-colors">WiFi &amp; Networking</a></li>
+          <li><a href="#services" class="hover:text-accent transition-colors">Smart Thermostats</a></li>
+          <li><a href="#services" class="hover:text-accent transition-colors">Smart Locks &amp; Doorbells</a></li>
+        </ul>
+      </div>
+
+      <!-- Company col -->
+      <div>
+        <h4 style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:0.9rem;margin-bottom:16px;color:#f8fafc;">Company</h4>
+        <ul class="space-y-2 text-muted text-sm mb-8">
+          <li><a href="#about" class="hover:text-accent transition-colors">About Us</a></li>
+          <li><a href="#gallery" class="hover:text-accent transition-colors">Gallery</a></li>
+          <li><a href="#testimonials" class="hover:text-accent transition-colors">Reviews</a></li>
+          <li><a href="#estimate" class="hover:text-accent transition-colors">Free Estimate</a></li>
+        </ul>
+        <h4 style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:0.9rem;margin-bottom:12px;color:#f8fafc;">Follow Us</h4>
+        <div class="flex gap-3">
+          <a href="#" aria-label="Facebook" style="width:36px;height:36px;border-radius:8px;background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.2);display:flex;align-items:center;justify-content:center;transition:all 0.3s ease;" onmouseover="this.style.background='rgba(59,130,246,0.2)'" onmouseout="this.style.background='rgba(59,130,246,0.1)'">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#3b82f6"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+          </a>
+          <a href="#" aria-label="Instagram" style="width:36px;height:36px;border-radius:8px;background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.2);display:flex;align-items:center;justify-content:center;transition:all 0.3s ease;" onmouseover="this.style.background='rgba(59,130,246,0.2)'" onmouseout="this.style.background='rgba(59,130,246,0.1)'">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="#" aria-label="Google" style="width:36px;height:36px;border-radius:8px;background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.2);display:flex;align-items:center;justify-content:center;transition:all 0.3s ease;" onmouseover="this.style.background='rgba(59,130,246,0.2)'" onmouseout="this.style.background='rgba(59,130,246,0.1)'">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#3b82f6"><path d="M12 11h8.533c.044.385.067.776.067 1.174 0 5.153-3.456 8.826-8.6 8.826C5.96 21 2 17.04 2 12S5.96 3 12 3c2.607 0 4.815.882 6.522 2.322L16.23 7.523C14.98 6.533 13.556 6 12 6 7.582 6 4 9.582 4 12s3.582 6 8 6c3.13 0 5.49-1.58 6.506-4H12v-3z"/></svg>
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Footer bottom -->
+    <div class="glow-line mb-6"></div>
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-3 text-muted text-xs">
+      <span>&copy; 2026 Neutral Electric &amp; Smart Home. All rights reserved.</span>
+      <span>Fort Myers, FL · (305) 710-5501 · Mon–Fri 7AM–5PM</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════ STICKY MOBILE CTA BAR ═══════════ -->
+<div class="sticky-mobile-bar gap-3">
+  <a href="tel:3057105501" class="btn-outline flex-1 py-3 text-sm justify-center" style="border-radius:10px;">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 014.37 11.5 19.79 19.79 0 011.3 2.87 2 2 0 013.28 1h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L7.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg>
+    Call Now
+  </a>
+  <a href="#estimate" class="btn-primary flex-1 py-3 text-sm justify-center" style="border-radius:10px;">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 12l2 2 4-4"/><rect x="3" y="3" width="18" height="18" rx="3"/></svg>
+    Get Estimate
+  </a>
+</div>
+
+<!-- ═══════════ JS ═══════════ -->
+<script>
+  // Hamburger menu
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+  hamburger.addEventListener('click', () => {
+    mobileMenu.classList.toggle('open');
+  });
+  // Close mobile menu on link click
+  mobileMenu.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => mobileMenu.classList.remove('open'));
+  });
+
+  // IntersectionObserver fade-ins
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Scroll-aware nav
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 60) {
+      navbar.style.boxShadow = '0 4px 30px rgba(0,0,0,0.4)';
+    } else {
+      navbar.style.boxShadow = 'none';
+    }
+  });
+
+  // Form submission
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('button[type="submit"]');
+    btn.textContent = 'Sending...';
+    btn.disabled = true;
+    setTimeout(() => {
+      document.getElementById('form-success').style.display = 'block';
+      e.target.reset();
+      btn.textContent = 'Send My Free Estimate Request';
+      btn.disabled = false;
+      btn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 12l2 2 4-4"/><rect x="3" y="3" width="18" height="18" rx="3"/></svg> Send My Free Estimate Request';
+    }, 1200);
+  }
+</script>
+</body>
+</html>
